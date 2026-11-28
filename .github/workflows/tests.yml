@@ -1,0 +1,26 @@
+name: tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: write   # history on the flakeprint-data branch
+  actions: read     # exact job links
+  pull-requests: write   # sticky PR comment
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+      - id: tests
+        run: pytest --junitxml=reports/junit.xml
+      - uses: raunaksahahere/flakeprint@v0
+        if: ${{ !cancelled() }}
+        with:
+          results: "**/junit*.xml"
+          test-outcome: ${{ steps.tests.outcome }}

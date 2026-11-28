@@ -1,0 +1,12 @@
+[project]
+name = "acme-billing"
+version = "0.1.0"
+description = "Small billing module used to demo Flakeprint (flaky-test detection) with pytest."
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+# xunit1 puts file="tests/test_x.py" on every <testcase>; the xunit2 default omits it,
+# and Flakeprint needs the file path (e.g. for "Propose fix").
+junit_family = "xunit1"

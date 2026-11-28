@@ -1,0 +1,2 @@
+pytest==9.2.0
+pytest-randomly==5.1.0  # shuffles test order on every run

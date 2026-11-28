@@ -1,0 +1,16 @@
+# Runs the suite N times on Linux, Windows and macOS (TZ=UTC and TZ=Asia/Kolkata) with Flakeprint's
+# reusable stress workflow. The dashboard's "Run stress" button dispatches this file with `runs`.
+name: stress
+on:
+  workflow_dispatch:
+    inputs:
+      runs: { type: number, default: 5, description: Runs per environment }
+permissions:
+  contents: read
+jobs:
+  stress:
+    uses: raunaksahahere/flakeprint/.github/workflows/stress.yml@v0
+    with:
+      command: sh scripts/stress-tests.sh
+      results: reports/*.xml
+      runs: ${{ inputs.runs }}
