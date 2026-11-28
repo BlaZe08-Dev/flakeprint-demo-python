@@ -1,0 +1,93 @@
+{
+  "schema": "flakeprint.capsule/v1",
+  "repo": "BlaZe08-Dev/flakeprint-demo-python",
+  "testId": "tests/test_invoice.py::tests.test_invoice::test_finalize_stamps_issue_time",
+  "idHash": "c87fdfc7d5fc1f59",
+  "state": "confirmed-flaky",
+  "sha": "803275af354bfd7e7e4ad6de59409da02eb8cbca",
+  "settingsKey": "s_3f9b03f7101e",
+  "pattern": "FAIL→PASS→PASS→PASS→PASS→PASS",
+  "fingerprints": [
+    "fp_d1a28d07dcc8"
+  ],
+  "comparisonMethod": "same-commit-same-settings",
+  "detectorVersion": "flakeprint-detector/0.10.0",
+  "executions": [
+    {
+      "runId": "46195529614",
+      "runAttempt": 1,
+      "jobKey": "j_3f9b03f710",
+      "outcome": "failed",
+      "fingerprint": "fp_d1a28d07dcc8",
+      "recordedAt": "2026-11-28T22:13:20.510Z",
+      "links": {
+        "run": "https://github.com/BlaZe08-Dev/flakeprint-demo-python/actions/runs/46195529614",
+        "attempt": "https://github.com/BlaZe08-Dev/flakeprint-demo-python/actions/runs/46195529614/attempts/1",
+        "job": "https://github.com/BlaZe08-Dev/flakeprint-demo-python/actions/runs/46195529614/job/141135724771"
+      }
+    },
+    {
+      "runId": "46195529614",
+      "runAttempt": 2,
+      "jobKey": "j_3f9b03f710",
+      "outcome": "passed",
+      "recordedAt": "2026-11-28T22:13:48.807Z",
+      "links": {
+        "run": "https://github.com/BlaZe08-Dev/flakeprint-demo-python/actions/runs/46195529614",
+        "attempt": "https://github.com/BlaZe08-Dev/flakeprint-demo-python/actions/runs/46195529614/attempts/2",
+        "job": "https://github.com/BlaZe08-Dev/flakeprint-demo-python/actions/runs/46195529614/job/141135894420"
+      }
+    },
+    {
+      "runId": "46195948712",
+      "runAttempt": 1,
+      "jobKey": "j_3f9b03f710",
+      "outcome": "passed",
+      "recordedAt": "2026-11-28T22:18:13.294Z",
+      "links": {
+        "run": "https://github.com/BlaZe08-Dev/flakeprint-demo-python/actions/runs/46195948712",
+        "attempt": "https://github.com/BlaZe08-Dev/flakeprint-demo-python/actions/runs/46195948712/attempts/1",
+        "job": "https://github.com/BlaZe08-Dev/flakeprint-demo-python/actions/runs/46195948712/job/141137057429"
+      }
+    },
+    {
+      "runId": "46195948712",
+      "runAttempt": 2,
+      "jobKey": "j_3f9b03f710",
+      "outcome": "passed",
+      "recordedAt": "2026-11-28T22:19:53.251Z",
+      "links": {
+        "run": "https://github.com/BlaZe08-Dev/flakeprint-demo-python/actions/runs/46195948712",
+        "attempt": "https://github.com/BlaZe08-Dev/flakeprint-demo-python/actions/runs/46195948712/attempts/2",
+        "job": "https://github.com/BlaZe08-Dev/flakeprint-demo-python/actions/runs/46195948712/job/141137471567"
+      }
+    },
+    {
+      "runId": "46195963571",
+      "runAttempt": 1,
+      "jobKey": "j_3f9b03f710",
+      "outcome": "passed",
+      "recordedAt": "2026-11-28T22:18:24.455Z",
+      "links": {
+        "run": "https://github.com/BlaZe08-Dev/flakeprint-demo-python/actions/runs/46195963571",
+        "attempt": "https://github.com/BlaZe08-Dev/flakeprint-demo-python/actions/runs/46195963571/attempts/1",
+        "job": "https://github.com/BlaZe08-Dev/flakeprint-demo-python/actions/runs/46195963571/job/141137104551"
+      }
+    },
+    {
+      "runId": "46195963571",
+      "runAttempt": 2,
+      "jobKey": "j_3f9b03f710",
+      "outcome": "passed",
+      "recordedAt": "2026-11-28T22:19:44.452Z",
+      "links": {
+        "run": "https://github.com/BlaZe08-Dev/flakeprint-demo-python/actions/runs/46195963571",
+        "attempt": "https://github.com/BlaZe08-Dev/flakeprint-demo-python/actions/runs/46195963571/attempts/2",
+        "job": "https://github.com/BlaZe08-Dev/flakeprint-demo-python/actions/runs/46195963571/job/141137461252"
+      }
+    }
+  ],
+  "explanation": "Failed in run 46195529614 attempt 1 and passed in run 46195529614 attempt 2 (a re-run attempt of the same workflow run) on commit 803275a with identical test settings (s_3f9b03f7101e). Same code, same settings, different result.",
+  "id": "cap_4d4385ce53602220",
+  "detectedAt": "2026-11-28T22:19:54.846Z"
+}
