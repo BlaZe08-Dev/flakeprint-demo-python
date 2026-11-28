@@ -13,4 +13,4 @@ jobs:
     with:
       command: sh scripts/stress-tests.sh
       results: reports/*.xml
-      runs: ${{ inputs.runs }}
+      runs: ${{ fromJSON(inputs.runs) }}  # dispatch inputs arrive as strings
