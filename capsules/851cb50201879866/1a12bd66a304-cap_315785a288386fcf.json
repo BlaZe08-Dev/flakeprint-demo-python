@@ -1,0 +1,129 @@
+{
+  "schema": "flakeprint.capsule/v1",
+  "repo": "BlaZe08-Dev/flakeprint-demo-python",
+  "testId": "tests/test_settings.py::tests.test_settings::test_default_currency_is_dollars",
+  "idHash": "851cb50201879866",
+  "state": "confirmed-flaky",
+  "sha": "1a12bd66a304b208efc866e908adb1f03e5d7ce6",
+  "settingsKey": "s_3f9b03f7101e",
+  "pattern": "PASS→PASS→PASS→PASS→PASS→PASS→FAIL→PASS→PASS",
+  "fingerprints": [
+    "fp_9912944a8c4e"
+  ],
+  "comparisonMethod": "same-commit-same-settings",
+  "detectorVersion": "flakeprint-detector/0.10.0",
+  "executions": [
+    {
+      "runId": "46195055955",
+      "runAttempt": 1,
+      "jobKey": "j_3f9b03f710",
+      "outcome": "passed",
+      "recordedAt": "2026-11-28T22:07:47.333Z",
+      "links": {
+        "run": "https://github.com/BlaZe08-Dev/flakeprint-demo-python/actions/runs/46195055955",
+        "attempt": "https://github.com/BlaZe08-Dev/flakeprint-demo-python/actions/runs/46195055955/attempts/1",
+        "job": "https://github.com/BlaZe08-Dev/flakeprint-demo-python/actions/runs/46195055955/job/141134256070"
+      }
+    },
+    {
+      "runId": "46195055955",
+      "runAttempt": 2,
+      "jobKey": "j_3f9b03f710",
+      "outcome": "passed",
+      "recordedAt": "2026-11-28T22:08:22.621Z",
+      "links": {
+        "run": "https://github.com/BlaZe08-Dev/flakeprint-demo-python/actions/runs/46195055955",
+        "attempt": "https://github.com/BlaZe08-Dev/flakeprint-demo-python/actions/runs/46195055955/attempts/2",
+        "job": "https://github.com/BlaZe08-Dev/flakeprint-demo-python/actions/runs/46195055955/job/141134418064"
+      }
+    },
+    {
+      "runId": "46195108992",
+      "runAttempt": 1,
+      "jobKey": "j_3f9b03f710",
+      "outcome": "passed",
+      "recordedAt": "2026-11-28T22:08:33.811Z",
+      "links": {
+        "run": "https://github.com/BlaZe08-Dev/flakeprint-demo-python/actions/runs/46195108992",
+        "attempt": "https://github.com/BlaZe08-Dev/flakeprint-demo-python/actions/runs/46195108992/attempts/1",
+        "job": "https://github.com/BlaZe08-Dev/flakeprint-demo-python/actions/runs/46195108992/job/141134428266"
+      }
+    },
+    {
+      "runId": "46195108992",
+      "runAttempt": 2,
+      "jobKey": "j_3f9b03f710",
+      "outcome": "passed",
+      "recordedAt": "2026-11-28T22:10:18.222Z",
+      "links": {
+        "run": "https://github.com/BlaZe08-Dev/flakeprint-demo-python/actions/runs/46195108992",
+        "attempt": "https://github.com/BlaZe08-Dev/flakeprint-demo-python/actions/runs/46195108992/attempts/2",
+        "job": "https://github.com/BlaZe08-Dev/flakeprint-demo-python/actions/runs/46195108992/job/141134943041"
+      }
+    },
+    {
+      "runId": "46195118044",
+      "runAttempt": 1,
+      "jobKey": "j_3f9b03f710",
+      "outcome": "passed",
+      "recordedAt": "2026-11-28T22:08:31.200Z",
+      "links": {
+        "run": "https://github.com/BlaZe08-Dev/flakeprint-demo-python/actions/runs/46195118044",
+        "attempt": "https://github.com/BlaZe08-Dev/flakeprint-demo-python/actions/runs/46195118044/attempts/1",
+        "job": "https://github.com/BlaZe08-Dev/flakeprint-demo-python/actions/runs/46195118044/job/141134457042"
+      }
+    },
+    {
+      "runId": "46195126717",
+      "runAttempt": 1,
+      "jobKey": "j_3f9b03f710",
+      "outcome": "passed",
+      "recordedAt": "2026-11-28T22:08:45.500Z",
+      "links": {
+        "run": "https://github.com/BlaZe08-Dev/flakeprint-demo-python/actions/runs/46195126717",
+        "attempt": "https://github.com/BlaZe08-Dev/flakeprint-demo-python/actions/runs/46195126717/attempts/1",
+        "job": "https://github.com/BlaZe08-Dev/flakeprint-demo-python/actions/runs/46195126717/job/141134485545"
+      }
+    },
+    {
+      "runId": "46195126717",
+      "runAttempt": 2,
+      "jobKey": "j_3f9b03f710",
+      "outcome": "failed",
+      "fingerprint": "fp_9912944a8c4e",
+      "recordedAt": "2026-11-28T22:10:19.745Z",
+      "links": {
+        "run": "https://github.com/BlaZe08-Dev/flakeprint-demo-python/actions/runs/46195126717",
+        "attempt": "https://github.com/BlaZe08-Dev/flakeprint-demo-python/actions/runs/46195126717/attempts/2",
+        "job": "https://github.com/BlaZe08-Dev/flakeprint-demo-python/actions/runs/46195126717/job/141134931145"
+      }
+    },
+    {
+      "runId": "46195275887",
+      "runAttempt": 1,
+      "jobKey": "j_3f9b03f710",
+      "outcome": "passed",
+      "recordedAt": "2026-11-28T22:10:21.040Z",
+      "links": {
+        "run": "https://github.com/BlaZe08-Dev/flakeprint-demo-python/actions/runs/46195275887",
+        "attempt": "https://github.com/BlaZe08-Dev/flakeprint-demo-python/actions/runs/46195275887/attempts/1",
+        "job": "https://github.com/BlaZe08-Dev/flakeprint-demo-python/actions/runs/46195275887/job/141134951667"
+      }
+    },
+    {
+      "runId": "46195286887",
+      "runAttempt": 1,
+      "jobKey": "j_3f9b03f710",
+      "outcome": "passed",
+      "recordedAt": "2026-11-28T22:10:27.289Z",
+      "links": {
+        "run": "https://github.com/BlaZe08-Dev/flakeprint-demo-python/actions/runs/46195286887",
+        "attempt": "https://github.com/BlaZe08-Dev/flakeprint-demo-python/actions/runs/46195286887/attempts/1",
+        "job": "https://github.com/BlaZe08-Dev/flakeprint-demo-python/actions/runs/46195286887/job/141134983608"
+      }
+    }
+  ],
+  "explanation": "Failed in run 46195126717 attempt 2 and passed in run 46195055955 attempt 1 (an independent workflow run) on commit 1a12bd6 with identical test settings (s_3f9b03f7101e). Same code, same settings, different result.",
+  "id": "cap_315785a288386fcf",
+  "detectedAt": "2026-11-28T22:10:28.829Z"
+}
