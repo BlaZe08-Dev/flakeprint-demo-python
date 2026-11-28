@@ -15,15 +15,15 @@ the evidence.
 Each one is marked `# FLAKY (demo): <cause>` in the code, with its fix in the comment. The fixes
 are deliberately **not** applied.
 
-| Test | File | Cause | Fails | Correct fix |
+| Test | File | Cause | Fails (local / CI) | Correct fix |
 |---|---|---|---|---|
-| `test_save15_coupon_on_typical_order` | `tests/test_discounts.py` | **Unseeded random data.** `fake.order()` draws prices/quantities from an unseeded RNG; some orders are under SAVE15's $65 minimum, so no discount applies. | ~25% | Build the order explicitly (or seed the generator) so it is always above the minimum. |
-| `test_finalize_stamps_issue_time` | `tests/test_invoice.py` | **Clock boundary.** The test reads `now()` before `finalize()`, which renders for ~300 ms and then stamps `issued_at` at second precision; when a second ticks over meanwhile, they differ (the same bug as a date check running across midnight). | ~28% | Inject a clock (or freeze time) and compare against that fixed instant. |
-| `test_default_currency_is_dollars` | `tests/test_settings.py` | **Shared module-level state / test order.** `test_euro_settings_format_euros` sets the global `config.settings.currency = "EUR"` and never restores it; pytest-randomly shuffles the order each run. | ~25–33% | Restore settings after each test (autouse fixture calling `config.reset()`, or `monkeypatch`). |
-| `test_receipt_is_sent_after_checkout` | `tests/test_notifier.py` | **Background thread vs a fixed sleep.** The receipt goes out on a worker thread with 10–100 ms of mailer latency; the test sleeps a fixed 80 ms. | ~20% | Wait for the work: `notifier.flush()` instead of `time.sleep()`. |
-| `test_saved_invoice_can_be_read_back` | `tests/test_reports.py` | **Fixture "not ready yet" race.** The `quick_db` fixture sleeps 75 ms instead of waiting for the fake database to finish booting (0–100 ms). | ~28% | Call `database.wait_ready()` in the fixture, as the `db` fixture in `conftest.py` does. |
+| `test_save15_coupon_on_typical_order` | `tests/test_discounts.py` | **Unseeded random data.** `fake.order()` draws prices/quantities from an unseeded RNG; some orders are under SAVE15's $65 minimum, so no discount applies. | ~25% / 20% | Build the order explicitly (or seed the generator) so it is always above the minimum. |
+| `test_finalize_stamps_issue_time` | `tests/test_invoice.py` | **Clock boundary.** The test reads `now()` before `finalize()`, which renders for ~300 ms and then stamps `issued_at` at second precision; when a second ticks over meanwhile, they differ (the same bug as a date check running across midnight). | ~28% / 40% | Inject a clock (or freeze time) and compare against that fixed instant. |
+| `test_default_currency_is_dollars` | `tests/test_settings.py` | **Shared module-level state / test order.** `test_euro_settings_format_euros` sets the global `config.settings.currency = "EUR"` and never restores it; pytest-randomly shuffles the order each run. | ~25–33% / 35% | Restore settings after each test (autouse fixture calling `config.reset()`, or `monkeypatch`). |
+| `test_receipt_is_sent_after_checkout` | `tests/test_notifier.py` | **Background thread vs a fixed sleep.** The receipt goes out on a worker thread with 10–100 ms of mailer latency; the test sleeps a fixed 80 ms. | ~20% / 35% | Wait for the work: `notifier.flush()` instead of `time.sleep()`. |
+| `test_saved_invoice_can_be_read_back` | `tests/test_reports.py` | **Fixture "not ready yet" race.** The `quick_db` fixture sleeps 75 ms instead of waiting for the fake database to finish booting (0–100 ms). | ~28% / 5% | Call `database.wait_ready()` in the fixture, as the `db` fixture in `conftest.py` does. |
 
-"Fails" is measured over 40 local runs. With all five, about 4 in 5 runs of the suite fail somewhere,
+"Fails" is measured over 40 local runs and the first 20 recorded CI attempts (10 workflow runs on 2 commits; small samples, so the CI numbers are rough). With all five, about 4 in 5 runs of the suite fail somewhere,
 and a different test each time.
 
 ## Run it locally
